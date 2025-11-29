@@ -135,7 +135,7 @@ const resources = {
         },
       },
       footer: {
-        copyright: '© 2024 GO-DOJO. Путь к мастерству Go.',
+        copyright: '© 2025 GO-DOJO. Путь к мастерству Go.',
       },
     },
   },
@@ -272,7 +272,7 @@ const resources = {
         },
       },
       footer: {
-        copyright: '© 2024 GO-DOJO. Path to Go mastery.',
+        copyright: '© 2025 GO-DOJO. Path to Go mastery.',
       },
     },
   },

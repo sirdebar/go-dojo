@@ -385,7 +385,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-        <div className="container flex h-16 items-center justify-between px-4">
+        <div className="flex h-16 items-center justify-between px-4 md:px-6">
           <h1 className="text-xl font-bold">{t('admin.title')}</h1>
           <Button variant="ghost" onClick={onLogout} data-testid="button-admin-logout">
             <LogOut className="mr-2 h-4 w-4" />
@@ -394,7 +394,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         </div>
       </header>
 
-      <main className="container px-4 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-8 md:px-6">
         <Tabs defaultValue="topics" className="space-y-6">
           <TabsList>
             <TabsTrigger value="topics" className="gap-2">
