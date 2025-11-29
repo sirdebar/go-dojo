@@ -35,6 +35,7 @@ Preferred communication style: Simple, everyday language.
 - TipTap editor with StarterKit, allowing headings, bold, italic, underline, links, images, color selection, lists, quotes, and code blocks
 - Custom toolbar with popover-based color picker and link/image insertion
 - HTML content storage for lesson content in both Russian and English
+- Image support with direct URL links (recommended: use direct image URLs like from imgbb or Imgur)
 
 ### Backend Architecture
 
@@ -51,10 +52,12 @@ Preferred communication style: Simple, everyday language.
 - CRUD operations for topics and lessons with Zod schema validation
 
 **Data Layer**
-- In-memory storage implementation (`MemStorage` class) with sample data initialization
-- Interface-based storage abstraction (`IStorage`) allowing future database integration
+- PostgreSQL database via Neon (Replit built-in database)
+- Drizzle ORM for type-safe database queries
+- DBStorage class implementing IStorage interface
 - UUID-based entity identification using crypto.randomUUID()
 - Bilingual content storage (Russian/English) for all resources
+- All data persists in PostgreSQL - no data loss on app restart
 
 **Build & Deployment**
 - Custom build script using esbuild for server bundling
@@ -65,19 +68,20 @@ Preferred communication style: Simple, everyday language.
 
 ### Data Models
 
-**Topic Schema**
-- Fields: id, titleRu, titleEn, descriptionRu, descriptionEn, order, icon (optional)
+**Topic Schema (PostgreSQL Table: topics)**
+- Fields: id (varchar, primary key), titleRu, titleEn, descriptionRu, descriptionEn, order, icon (optional)
 - Ordering system for curriculum progression
 - Icon mapping for visual representation (book, code, layers, zap, git, database)
 
-**Lesson Schema**
-- Fields: id, topicId, titleRu, titleEn, contentRu, contentEn, order
+**Lesson Schema (PostgreSQL Table: lessons)**
+- Fields: id (varchar, primary key), topicId (varchar, foreign key), titleRu, titleEn, contentRu, contentEn, order
 - Foreign key relationship to topics via topicId
 - Rich HTML content stored for both languages
 - Sequential ordering within topics
 
 **Validation**
-- Zod schemas for runtime validation
+- Drizzle ORM schemas for database structure
+- Zod schemas derived from Drizzle for runtime validation
 - Separate insert schemas omitting auto-generated IDs
 - Type inference from Zod schemas for TypeScript types
 
@@ -120,10 +124,11 @@ Preferred communication style: Simple, everyday language.
 ## External Dependencies
 
 ### Database
-- Drizzle ORM configured for PostgreSQL via `@neondatabase/serverless`
-- Schema definition in `shared/schema.ts`
-- Migration output directory configured as `./migrations`
-- DATABASE_URL environment variable required (currently using in-memory fallback)
+- PostgreSQL database via Neon (Replit built-in)
+- Drizzle ORM for type-safe database operations
+- Schema definition in `shared/schema.ts` using Drizzle tables
+- Automatic migrations via `npm run db:push`
+- DATABASE_URL environment variable (auto-configured by Replit)
 
 ### UI Libraries
 - Radix UI primitives (20+ components): accordion, alert-dialog, avatar, checkbox, dialog, dropdown-menu, etc.
@@ -147,3 +152,12 @@ Preferred communication style: Simple, everyday language.
 - Hardcoded password: "Semen10082008" (stored in server/routes.ts)
 - Session-based authentication using sessionStorage on client
 - No encryption or JWT despite available packages
+
+## Recent Changes (29 Nov 2025)
+
+- **Migrated to PostgreSQL**: Transitioned from in-memory storage to Neon PostgreSQL database
+- **Implemented Drizzle ORM**: Replaced manual MemStorage with database layer using Drizzle
+- **Fixed image rendering**: Added proper CSS styling for TipTap Image extension
+- **Header improvements**: Centered navigation links, repositioned theme/language toggles
+- **Logo update**: Changed to Hiragana "ご" character
+- **Footer year**: Updated copyright to 2025
