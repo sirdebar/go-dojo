@@ -1,18 +1,38 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export const topicSchema = z.object({
+  id: z.string(),
+  titleRu: z.string(),
+  titleEn: z.string(),
+  descriptionRu: z.string(),
+  descriptionEn: z.string(),
+  order: z.number(),
+  icon: z.string().optional(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export const lessonSchema = z.object({
+  id: z.string(),
+  topicId: z.string(),
+  titleRu: z.string(),
+  titleEn: z.string(),
+  contentRu: z.string(),
+  contentEn: z.string(),
+  order: z.number(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export const insertTopicSchema = topicSchema.omit({ id: true });
+export const insertLessonSchema = lessonSchema.omit({ id: true });
+
+export type Topic = z.infer<typeof topicSchema>;
+export type Lesson = z.infer<typeof lessonSchema>;
+export type InsertTopic = z.infer<typeof insertTopicSchema>;
+export type InsertLesson = z.infer<typeof insertLessonSchema>;
+
+export const users = {
+  id: "",
+  username: "",
+  password: "",
+};
+
+export type User = typeof users;
+export type InsertUser = Omit<User, "id">;

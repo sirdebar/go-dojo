@@ -3,26 +3,49 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/lib/theme";
+import { Header } from "@/components/Header";
+import Onboarding from "@/pages/Onboarding";
+import Topics from "@/pages/Topics";
+import TopicDetail from "@/pages/TopicDetail";
+import LessonPage from "@/pages/Lesson";
+import AdminPanel from "@/pages/AdminPanel";
 import NotFound from "@/pages/not-found";
+import "@/lib/i18n";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Topics} />
+      <Route path="/onboarding" component={Onboarding} />
+      <Route path="/topic/:id" component={TopicDetail} />
+      <Route path="/lesson/:id" component={LessonPage} />
+      <Route path="/adminpanelka" component={AdminPanel} />
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>{children}</main>
+    </div>
   );
 }
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <AppLayout>
+            <Router />
+          </AppLayout>
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
