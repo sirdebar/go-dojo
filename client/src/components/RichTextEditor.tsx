@@ -69,6 +69,7 @@ export function RichTextEditor({ content, onChange, placeholder }: RichTextEdito
       TextStyle,
       Color,
       Image.configure({
+        allowBase64: true,
         HTMLAttributes: {
           class: 'max-w-full rounded-lg my-4',
         },

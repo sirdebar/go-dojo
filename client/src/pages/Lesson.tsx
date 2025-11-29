@@ -102,7 +102,7 @@ export default function LessonPage() {
 
           {content ? (
             <div 
-              className="prose prose-lg dark:prose-invert max-w-none"
+              className="prose prose-lg dark:prose-invert max-w-none [&_img]:max-w-full [&_img]:rounded-lg [&_img]:my-4 [&_img]:h-auto"
               dangerouslySetInnerHTML={{ __html: content }}
             />
           ) : (
